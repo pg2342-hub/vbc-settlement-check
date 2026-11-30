@@ -1,0 +1,78 @@
+{
+ "model": "claude-opus-5-5",
+ "run": 3,
+ "reply": {
+  "terms": {
+   "benchmark_pmpm": {
+    "value": "389.00",
+    "section": "3.1",
+    "quote": "The Benchmark for Performance Year 1 is $389.00 PMPM.",
+    "note": "The $402.61 figure is the Performance Year 2 benchmark and does not apply."
+   },
+   "minimum_attributed_lives": {
+    "value": "1000",
+    "section": "2.2",
+    "quote": "Shared savings and shared losses apply only if at least 1,000 Attributed Members are attributed for the Performance Year.",
+    "note": ""
+   },
+   "minimum_savings_rate": {
+    "value": "2",
+    "section": "4.1",
+    "quote": "The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 2% of Benchmark Expenditure.",
+    "note": "Savings exactly equal to 2% meet the threshold."
+   },
+   "msr_mode": {
+    "value": "net",
+    "section": "4.1",
+    "quote": "Only savings in excess of the Minimum Savings Rate are shared.",
+    "note": ""
+   },
+   "shared_savings_rate": {
+    "value": "60",
+    "section": "4.2",
+    "quote": "For Performance Year 1, the Provider Group receives 60% of shared savings.",
+    "note": "The 65% rate applies only to Performance Year 2."
+   },
+   "quality_gate_min_score": {
+    "value": "80",
+    "section": "4.3",
+    "quote": "The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings.",
+    "note": ""
+   },
+   "quality_scaling": {
+    "value": "none",
+    "section": "4.3",
+    "quote": "Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+    "note": ""
+   },
+   "savings_cap_pct": {
+    "value": "15",
+    "section": "4.4",
+    "quote": "Shared savings payments for a Performance Year shall not exceed 15% of Benchmark Expenditure.",
+    "note": ""
+   },
+   "stop_loss_threshold": {
+    "value": "100000",
+    "section": "Amendment No. 1",
+    "quote": "In Section 3.2, the truncation level is changed to $100,000 per Attributed Member per Performance Year.",
+    "note": "The amendment is effective June 1, 2026, mid-year; confirm whether $100,000 applies to all of Performance Year 1 or only claims from June 1 onward (original level was $150,000)."
+   },
+   "shared_losses_rate": {
+    "value": "0",
+    "section": "5.1",
+    "quote": "The Provider Group bears no shared losses in Performance Year 1.",
+    "note": "The 40% loss sharing rate is only an intention for Performance Year 2."
+   },
+   "loss_cap_pct": {
+    "value": "0",
+    "section": "5.1",
+    "quote": "The Provider Group bears no shared losses in Performance Year 1.",
+    "note": "No loss cap is stated because there is no downside risk in Year 1."
+   }
+  }
+ },
+ "input_tokens": 3822,
+ "output_tokens": 1197,
+ "cost_usd": 0.03923,
+ "latency_s": 10.21
+}

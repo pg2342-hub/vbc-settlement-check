@@ -1,0 +1,78 @@
+{
+ "model": "claude-opus-5-5",
+ "run": 1,
+ "reply": {
+  "terms": {
+   "benchmark_pmpm": {
+    "value": "504.00",
+    "section": "3.1",
+    "quote": "The Benchmark for Performance Year 1 is $504.00 PMPM.",
+    "note": "The Year 2 benchmark of $526.68 does not apply; Article 1 also skips Section 1.3, so confirm no definition or amendment is missing."
+   },
+   "minimum_attributed_lives": {
+    "value": "5000",
+    "section": "2.2",
+    "quote": "If fewer than 5,000 members are attributed in a Performance Year, no shared savings or shared losses will be calculated for that year.",
+    "note": "The test is 'fewer than 5,000', so exactly 5,000 attributed members qualifies."
+   },
+   "minimum_savings_rate": {
+    "value": "1",
+    "section": "4.1",
+    "quote": "The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of one percent (1%) of Benchmark Expenditure.",
+    "note": "Savings exactly equal to 1% meet the threshold."
+   },
+   "msr_mode": {
+    "value": "first_dollar",
+    "section": "4.1",
+    "quote": "Once the threshold is met, shared savings are calculated from the first dollar of savings.",
+    "note": ""
+   },
+   "shared_savings_rate": {
+    "value": "75",
+    "section": "4.2",
+    "quote": "For Performance Year 1, the Provider Group receives seventy-five percent (75%) of shared savings.",
+    "note": "The 80% rate applies only to Performance Year 2."
+   },
+   "quality_gate_min_score": {
+    "value": "60",
+    "section": "4.3",
+    "quote": "The Provider Group must achieve a Quality Score of at least 60% to receive any shared savings.",
+    "note": "A score of exactly 60% passes the gate."
+   },
+   "quality_scaling": {
+    "value": "none",
+    "section": "4.3",
+    "quote": "Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+    "note": ""
+   },
+   "savings_cap_pct": {
+    "value": "10",
+    "section": "4.4",
+    "quote": "Shared savings payments for a Performance Year shall not exceed ten percent (10%) of Benchmark Expenditure.",
+    "note": "The cap applies to the provider's payment after the 75% share, not to gross savings."
+   },
+   "stop_loss_threshold": {
+    "value": "150000",
+    "section": "3.2",
+    "quote": "Total cost of care for any single Attributed Member is capped at one hundred fifty thousand dollars ($150,000) per Performance Year; amounts above that level are excluded from the calculation.",
+    "note": "Truncation is per member per Performance Year."
+   },
+   "shared_losses_rate": {
+    "value": "0",
+    "section": "5.1",
+    "quote": "The Provider Group bears no shared losses in Performance Year 1.",
+    "note": "The 30% loss sharing rate is only an intention for Performance Year 2 and does not apply."
+   },
+   "loss_cap_pct": {
+    "value": "0",
+    "section": "5.1",
+    "quote": "The Provider Group bears no shared losses in Performance Year 1.",
+    "note": "The contract states no loss cap; this is 0 because Year 1 is upside-only."
+   }
+  }
+ },
+ "input_tokens": 3775,
+ "output_tokens": 1698,
+ "cost_usd": 0.04906,
+ "latency_s": 13.25
+}
