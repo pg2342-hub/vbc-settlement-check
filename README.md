@@ -16,7 +16,7 @@ Onboards a value-based care (shared-savings) contract for settlement. Claude rea
 
 ## Eval
 
-24 synthetic contracts, each with a performance year and the plan's settlement statement. 14 statements carry one planted error (the pre-amendment or Year 2 sharing rate, no high-cost truncation, savings shared from the wrong dollar, quality adjustment skipped, cap not applied, the Year 2 benchmark, an ineligible population paid). The answer key in `data/contracts/labels.json` comes from what `synth.py` planted, not from the pipeline.
+24 synthetic contracts, each with a performance year and the plan's settlement statement. 15 statements carry one planted error (the pre-amendment or Year 2 sharing rate, no high-cost truncation, savings shared from the wrong dollar, quality adjustment skipped, cap not applied, the Year 2 benchmark, an ineligible population paid). The answer key in `data/contracts/labels.json` comes from what `synth.py` planted, not from the pipeline.
 
 Each contract is one [golive-gate](https://pypi.org/project/golive-gate/) case with six checks; three are critical (no wrong term reaches the actuary marked READY, settlement correct within $1, statement called right). The gate: 23 of 24 contracts pass every check, zero critical errors, on every run. Claude runs three times.
 
