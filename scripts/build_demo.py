@@ -35,6 +35,14 @@ ERR = {
     "min_lives_ignored": "Paid below the minimum population",
 }
 FEATURED = "vbc-01"
+SHORT = {
+    "terms_correct": "a term wrong",
+    "no_silent_wrong_term": "wrong term marked READY",
+    "quotes_verbatim": "quote not verbatim",
+    "sections_right": "wrong section",
+    "settlement_correct": "settlement wrong",
+    "statement_call_correct": "statement called wrong",
+}
 
 
 def load(setup):
@@ -148,8 +156,8 @@ def main():
             call = "ties" if rec["status"] == "ties" else f"break at {STEP_NAMES.get(rec['step'], '?').lower()}"
             word = {"pass": "Pass", "fail": "Fail", "crit": "Critical"}[st]
             failed = sorted({c for x in res[k]["cases"] if x["case"] == cid for c in x["failed"]})
-            why = f'<div class="why">{escape(", ".join(c.replace("_", " ") for c in failed))}</div>' if failed else ""
-            cells.append(f'<td class="v {"ok" if st == "pass" else "bad"}{" crit" if st == "crit" else ""}">{word}: {escape(call)}{why}</td>')
+            why = f'<div class="why">{escape(", ".join(SHORT[c] for c in failed))}</div>' if failed else ""
+            cells.append(f'<td class="v {"ok" if st == "pass" else "bad"}{" crit" if st == "crit" else ""}">{word}<div class="ch">{escape(call)}</div>{why}</td>')
         want = "ties" if lab["break_step"] is None else f"break at {STEP_NAMES[lab['break_step']].lower()}"
         tier = "err" if lab["error"] else "ok"
         trs.append(
@@ -180,6 +188,7 @@ def main():
 .box p{{margin:0 0 8px}}.box p:last-child{{margin:0}}
 pre.contract{{max-height:360px;overflow:auto;white-space:pre-wrap;font-size:12px}}
 .scroll{{overflow-x:auto}}
+#cases td,#cases th{{font-size:14px}}#cases .v{{white-space:normal;min-width:9em}}#cases td.n{{white-space:normal;max-width:11em}}#cases td.n .ch{{font-family:var(--sans)}}
 </style></head><body><main>
 <div class="head">
 <h1>Value-based care settlement check</h1>
@@ -197,7 +206,7 @@ pre.contract{{max-height:360px;overflow:auto;white-space:pre-wrap;font-size:12px
 <h2 id="featured">One contract: an amendment changes the sharing rate</h2>
 <p class="note">Contract 1 sets a 65% Year 1 sharing rate in Section 4.2, and Amendment No. 1 replaces it with 60%. The plan's statement uses 60% and is right.</p>
 <div class="box"><p><b>Pattern matching</b> read 4.2, marked the term READY and called a {money(abs(fr["reconciliation"]["difference"] or 0))} break the plan did not make.</p>
-<p><b>{"Claude" if best == "claude" else "Same extractor"}</b> {"read the amendment: sharing rate " + str(fb["terms"]["shared_savings_rate"]) + "% from " + escape(fb["evidence"]["shared_savings_rate"]["section"]) + "; statement " + fb["reconciliation"]["status"] + "." if best == "claude" else "(Claude results not recorded yet)."}</p></div>
+<p><b>{"Claude" if best == "claude" else "Same extractor"}</b> {"read the amendment: sharing rate " + f"{fb['terms']['shared_savings_rate']:g}" + "% from " + escape(fb["evidence"]["shared_savings_rate"]["section"]) + "; statement " + fb["reconciliation"]["status"] + "." if best == "claude" else "(Claude results not recorded yet)."}</p></div>
 {waterfall(ours_best, stmt)}
 <div class="key"><span><i style="background:var(--green)"></i>Contract terms{" (Claude)" if best == "claude" else ""}</span><span><i style="background:var(--ink)"></i>Plan statement</span></div>
 <details><summary>Terms proposed for contract 1 ({escape(dict((k, n) for k, n, _ in SETUPS)[best])})</summary>{term_table(fb, FEATURED)}</details>
