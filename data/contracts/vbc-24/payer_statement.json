@@ -1,0 +1,14 @@
+{
+ "eligible": false,
+ "benchmark_expenditure": 4891392.0,
+ "truncated_cost": 4871769.58,
+ "savings": 19622.42,
+ "savings_rate_pct": 0.401,
+ "threshold_met": false,
+ "quality_gate_met": false,
+ "quality_factor": 0.76,
+ "shareable_amount": 0.0,
+ "gross_share": 0.0,
+ "cap_amount": 733708.8,
+ "settlement": 0.0
+}

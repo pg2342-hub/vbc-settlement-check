@@ -1,0 +1,48 @@
+{
+ "attributed_lives": 5500,
+ "member_months": 65342,
+ "total_paid": 39299899.13,
+ "high_cost_claimants": [
+  {
+   "member_id": "M17000",
+   "annual_cost": 346000.0
+  },
+  {
+   "member_id": "M17001",
+   "annual_cost": 233500.0
+  },
+  {
+   "member_id": "M17002",
+   "annual_cost": 120500.0
+  },
+  {
+   "member_id": "M17003",
+   "annual_cost": 308000.0
+  },
+  {
+   "member_id": "M17004",
+   "annual_cost": 352000.0
+  },
+  {
+   "member_id": "M17005",
+   "annual_cost": 397000.0
+  },
+  {
+   "member_id": "M17006",
+   "annual_cost": 515500.0
+  },
+  {
+   "member_id": "M17007",
+   "annual_cost": 563000.0
+  },
+  {
+   "member_id": "M17008",
+   "annual_cost": 157000.0
+  },
+  {
+   "member_id": "M17009",
+   "annual_cost": 635000.0
+  }
+ ],
+ "quality_score": 56.3
+}

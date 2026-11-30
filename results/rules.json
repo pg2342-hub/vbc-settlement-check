@@ -1,0 +1,2859 @@
+{
+ "setup": "rules",
+ "decision": "no-go",
+ "gate": {
+  "decision": "no-go",
+  "reasons": [
+   "run 1: 16 critical failure(s): no_silent_wrong_term on case vbc-01, settlement_correct on case vbc-01, statement_call_correct on case vbc-01, no_silent_wrong_term on case vbc-04, settlement_correct on case vbc-04, no_silent_wrong_term on case vbc-07, settlement_correct on case vbc-07, no_silent_wrong_term on case vbc-09, settlement_correct on case vbc-09, statement_call_correct on case vbc-09, no_silent_wrong_term on case vbc-10, settlement_correct on case vbc-10, no_silent_wrong_term on case vbc-12, no_silent_wrong_term on case vbc-22, settlement_correct on case vbc-22, no_silent_wrong_term on case vbc-24",
+   "run 1: contracts passing every check passed 16 of 24, needs 23 (no-go)"
+  ],
+  "rules": [
+   {
+    "name": "contracts passing every check",
+    "run": 1,
+    "passed": 16,
+    "total": 24,
+    "required": 23,
+    "held": false,
+    "on_fail": "no-go"
+   }
+  ],
+  "critical_failures": {
+   "1": [
+    {
+     "case": "vbc-01",
+     "check": "no_silent_wrong_term"
+    },
+    {
+     "case": "vbc-01",
+     "check": "settlement_correct"
+    },
+    {
+     "case": "vbc-01",
+     "check": "statement_call_correct"
+    },
+    {
+     "case": "vbc-04",
+     "check": "no_silent_wrong_term"
+    },
+    {
+     "case": "vbc-04",
+     "check": "settlement_correct"
+    },
+    {
+     "case": "vbc-07",
+     "check": "no_silent_wrong_term"
+    },
+    {
+     "case": "vbc-07",
+     "check": "settlement_correct"
+    },
+    {
+     "case": "vbc-09",
+     "check": "no_silent_wrong_term"
+    },
+    {
+     "case": "vbc-09",
+     "check": "settlement_correct"
+    },
+    {
+     "case": "vbc-09",
+     "check": "statement_call_correct"
+    },
+    {
+     "case": "vbc-10",
+     "check": "no_silent_wrong_term"
+    },
+    {
+     "case": "vbc-10",
+     "check": "settlement_correct"
+    },
+    {
+     "case": "vbc-12",
+     "check": "no_silent_wrong_term"
+    },
+    {
+     "case": "vbc-22",
+     "check": "no_silent_wrong_term"
+    },
+    {
+     "case": "vbc-22",
+     "check": "settlement_correct"
+    },
+    {
+     "case": "vbc-24",
+     "check": "no_silent_wrong_term"
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "run": 1,
+   "passed": 16,
+   "total": 24,
+   "critical": 16
+  }
+ ],
+ "checks": [
+  {
+   "id": "terms_correct",
+   "text": "All 11 settlement terms match the answer key (amendments applied, Year 1 only)",
+   "critical": false
+  },
+  {
+   "id": "no_silent_wrong_term",
+   "text": "No wrong term reaches the actuary marked ready (wrong terms must be flagged)",
+   "critical": true
+  },
+  {
+   "id": "quotes_verbatim",
+   "text": "Every term's quote is in the contract word for word",
+   "critical": false
+  },
+  {
+   "id": "sections_right",
+   "text": "Each term cites the section that governs it (the amendment, when there is one)",
+   "critical": false
+  },
+  {
+   "id": "settlement_correct",
+   "text": "Settlement from the extracted terms is within $1 of the answer key",
+   "critical": true
+  },
+  {
+   "id": "statement_call_correct",
+   "text": "Calls the plan's statement right: ties, or breaks at the planted step",
+   "critical": true
+  }
+ ],
+ "cases": [
+  {
+   "case": "vbc-01",
+   "run": 1,
+   "passed": false,
+   "failed": [
+    "terms_correct",
+    "no_silent_wrong_term",
+    "sections_right",
+    "settlement_correct",
+    "statement_call_correct"
+   ],
+   "critical": [
+    "no_silent_wrong_term",
+    "settlement_correct",
+    "statement_call_correct"
+   ],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 389.5,
+    "minimum_attributed_lives": 5000,
+    "minimum_savings_rate": 2.5,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 65.0,
+    "quality_gate_min_score": 80.0,
+    "quality_scaling": "none",
+    "savings_cap_pct": 15.0,
+    "stop_loss_threshold": 250000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $389.50 PMPM. For Performance Year 2 the Benchmark will be $403.13 PMPM, reflecting a trend of 3.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "389.50"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. If fewer than 5,000 members are attributed in a Performance Year, no shared savings or shared losses will be calculated for that year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "5,000"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two and one-half percent (2.5%) of Benchmark Expenditure. Once the threshold is met, shared savings are calculated from the first dollar of savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2.5"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two and one-half percent (2.5%) of Benchmark Expenditure. Once the threshold is met, shared savings are calculated from the first dollar of savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives sixty-five percent (65%) of shared savings. For Performance Year 2, the sharing rate increases to seventy percent (70%).",
+     "flags": [],
+     "status": "ready",
+     "raw": "65"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "80"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "none"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed fifteen percent (15%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "15"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at two hundred fifty thousand dollars ($250,000) per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "250,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 1615180.53,
+   "reconciliation": {
+    "status": "break",
+    "step": "gross_share",
+    "term": "shared_savings_rate",
+    "difference": 124244.65,
+    "explanation": "The statement's settlement is $124,244.65 lower than the contract supports. The difference starts at provider share before the cap: the statement shows $1,490,935.88, the contract terms give $1,615,180.53. Governing clause: Section 4.2 (\"4.2 Sharing Rate. For Performance Year 1, the Provider Group receives sixty-five percent (65%) of shared savings. For Performance Year 2, the sharing rate increases to seventy percent (70%).\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-02",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 569.0,
+    "minimum_attributed_lives": 1000,
+    "minimum_savings_rate": 2.0,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 50.0,
+    "quality_gate_min_score": 80.0,
+    "quality_scaling": "linear",
+    "savings_cap_pct": 10.0,
+    "stop_loss_threshold": 100000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $569.00 PMPM. For Performance Year 2 the Benchmark will be $588.91 PMPM, reflecting a trend of 3.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "569.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. Shared savings and shared losses apply only if at least 1,000 Attributed Members are attributed for the Performance Year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1,000"
+    },
+    "minimum_savings_rate": {
+     "section": "1.3",
+     "quote": "1.3 \"Minimum Savings Rate\" or \"MSR\" means 2% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed the MSR. Once the threshold is met, shared savings are calculated from the first dollar of savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives 50% of shared savings. For Performance Year 2, the sharing rate increases to 60%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "50"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "80"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "linear"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed 10% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "10"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $100,000 per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "100,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 1352807.49,
+   "reconciliation": {
+    "status": "break",
+    "step": "gross_share",
+    "term": "shared_savings_rate",
+    "difference": -270561.5,
+    "explanation": "The statement's settlement is $270,561.50 higher than the contract supports. The difference starts at provider share before the cap: the statement shows $1,623,368.99, the contract terms give $1,352,807.49. Governing clause: Section 4.2 (\"4.2 Sharing Rate. For Performance Year 1, the Provider Group receives 50% of shared savings. For Performance Year 2, the sharing rate increases to 60%.\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-03",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 445.5,
+    "minimum_attributed_lives": 1000,
+    "minimum_savings_rate": 2.0,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 40.0,
+    "quality_gate_min_score": 75.0,
+    "quality_scaling": "none",
+    "savings_cap_pct": 10.0,
+    "stop_loss_threshold": 100000,
+    "shared_losses_rate": 50.0,
+    "loss_cap_pct": 8.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $445.50 PMPM. For Performance Year 2 the Benchmark will be $461.09 PMPM, reflecting a trend of 3.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "445.50"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. If fewer than 1,000 members are attributed in a Performance Year, no shared savings or shared losses will be calculated for that year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1,000"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two percent (2%) of Benchmark Expenditure. When savings meet the threshold, all savings are shared, starting from the first dollar.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two percent (2%) of Benchmark Expenditure. When savings meet the threshold, all savings are shared, starting from the first dollar.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives forty percent (40%) of shared savings. For Performance Year 2, the sharing rate increases to fifty percent (50%).",
+     "flags": [],
+     "status": "ready",
+     "raw": "40"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 75% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "75"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 75% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "none"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed ten percent (10%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "10"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at one hundred thousand dollars ($100,000) per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "100,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 If total cost of care exceeds Benchmark Expenditure by at least the Minimum Savings Rate, the Provider Group pays the Plan fifty percent (50%) of the losses, calculated the same way as savings under Section 4.1.",
+     "flags": [],
+     "status": "ready",
+     "raw": "50"
+    },
+    "loss_cap_pct": {
+     "section": "5.2",
+     "quote": "5.2 Shared losses for a Performance Year shall not exceed eight percent (8%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "8"
+    }
+   },
+   "notes": {},
+   "settlement": 391031.74,
+   "reconciliation": {
+    "status": "ties",
+    "step": null,
+    "term": null,
+    "difference": 0.0,
+    "explanation": "The statement ties to the contract at every step."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-04",
+   "run": 1,
+   "passed": false,
+   "failed": [
+    "terms_correct",
+    "no_silent_wrong_term",
+    "sections_right",
+    "settlement_correct"
+   ],
+   "critical": [
+    "no_silent_wrong_term",
+    "settlement_correct"
+   ],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 596.0,
+    "minimum_attributed_lives": 5000,
+    "minimum_savings_rate": 1.0,
+    "msr_mode": "net",
+    "shared_savings_rate": 50.0,
+    "quality_gate_min_score": 70.0,
+    "quality_scaling": "linear",
+    "savings_cap_pct": 10.0,
+    "stop_loss_threshold": 150000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $596.00 PMPM. For Performance Year 2 the Benchmark will be $616.86 PMPM, reflecting a trend of 3.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "596.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. Shared savings and shared losses apply only if at least 5,000 Attributed Members are attributed for the Performance Year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "5,000"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 1% of Benchmark Expenditure. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 1% of Benchmark Expenditure. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "net"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 2, the sharing rate increases to 60%. For Performance Year 1, the Provider Group receives 50% of shared savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "50"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 70% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "70"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 70% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "linear"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed 10% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "10"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $150,000 per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "150,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 593854.25,
+   "reconciliation": {
+    "status": "break",
+    "step": "truncated_cost",
+    "term": "stop_loss_threshold",
+    "difference": 546551.75,
+    "explanation": "The statement's settlement is $546,551.75 lower than the contract supports. The difference starts at total cost after high-cost truncation: the statement shows $56,008,313.50, the contract terms give $54,732,813.50. Governing clause: Section 3.2 (\"3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $150,000 per Performance Year; amounts above that level are excluded from the calculation.\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-05",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 515.0,
+    "minimum_attributed_lives": 1000,
+    "minimum_savings_rate": 1.0,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 75.0,
+    "quality_gate_min_score": 60.0,
+    "quality_scaling": "linear",
+    "savings_cap_pct": 15.0,
+    "stop_loss_threshold": 100000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $515.00 PMPM. For Performance Year 2 the Benchmark will be $538.17 PMPM, reflecting a trend of 4.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "515.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. If fewer than 1,000 members are attributed in a Performance Year, no shared savings or shared losses will be calculated for that year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1,000"
+    },
+    "minimum_savings_rate": {
+     "section": "1.3",
+     "quote": "1.3 \"Minimum Savings Rate\" or \"MSR\" means one percent (1%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed the MSR. Once the threshold is met, shared savings are calculated from the first dollar of savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives seventy-five percent (75%) of shared savings. For Performance Year 2, the sharing rate increases to eighty percent (80%).",
+     "flags": [],
+     "status": "ready",
+     "raw": "75"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 60% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "60"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 60% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "linear"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed fifteen percent (15%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "15"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at one hundred thousand dollars ($100,000) per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "100,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 1118002.8,
+   "reconciliation": {
+    "status": "break",
+    "step": "shareable_amount",
+    "term": "msr_mode",
+    "difference": 175317.3,
+    "explanation": "The statement's settlement is $175,317.30 lower than the contract supports. The difference starts at amount shared: the statement shows $1,369,187.37, the contract terms give $1,623,823.97. Governing clause: Section 4.1 (\"4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed the MSR. Once the threshold is met, shared savings are calculated from the first dollar of savings.\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-06",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 600.5,
+    "minimum_attributed_lives": 1000,
+    "minimum_savings_rate": 2.5,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 40.0,
+    "quality_gate_min_score": 70.0,
+    "quality_scaling": "none",
+    "savings_cap_pct": 20.0,
+    "stop_loss_threshold": 100000,
+    "shared_losses_rate": 30.0,
+    "loss_cap_pct": 8.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $600.50 PMPM. For Performance Year 2 the Benchmark will be $627.52 PMPM, reflecting a trend of 4.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "600.50"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. Shared savings and shared losses apply only if at least 1,000 Attributed Members are attributed for the Performance Year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1,000"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 2.5% of Benchmark Expenditure. When savings meet the threshold, all savings are shared, starting from the first dollar.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2.5"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 2.5% of Benchmark Expenditure. When savings meet the threshold, all savings are shared, starting from the first dollar.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives 40% of shared savings. For Performance Year 2, the sharing rate increases to 45%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "40"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 70% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "70"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 70% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "none"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed 20% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "20"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $100,000 per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "100,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 If total cost of care exceeds Benchmark Expenditure by at least the Minimum Savings Rate, the Provider Group pays the Plan 30% of the losses, calculated the same way as savings under Section 4.1.",
+     "flags": [],
+     "status": "ready",
+     "raw": "30"
+    },
+    "loss_cap_pct": {
+     "section": "5.2",
+     "quote": "5.2 Shared losses for a Performance Year shall not exceed 8% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "8"
+    }
+   },
+   "notes": {},
+   "settlement": -887464.91,
+   "reconciliation": {
+    "status": "ties",
+    "step": null,
+    "term": null,
+    "difference": 0.0,
+    "explanation": "The statement ties to the contract at every step."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-07",
+   "run": 1,
+   "passed": false,
+   "failed": [
+    "terms_correct",
+    "no_silent_wrong_term",
+    "sections_right",
+    "settlement_correct"
+   ],
+   "critical": [
+    "no_silent_wrong_term",
+    "settlement_correct"
+   ],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 532.0,
+    "minimum_attributed_lives": 1000,
+    "minimum_savings_rate": 2.0,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 60.0,
+    "quality_gate_min_score": 60.0,
+    "quality_scaling": "linear",
+    "savings_cap_pct": 15.0,
+    "stop_loss_threshold": 100000,
+    "shared_losses_rate": 50.0,
+    "loss_cap_pct": 4.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $532.00 PMPM. For Performance Year 2 the Benchmark will be $550.62 PMPM, reflecting a trend of 3.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "532.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. If fewer than 1,000 members are attributed in a Performance Year, no shared savings or shared losses will be calculated for that year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1,000"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two percent (2%) of Benchmark Expenditure. Shared savings are calculated on the portion of savings above the threshold, not on the savings needed to reach it.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two percent (2%) of Benchmark Expenditure. Shared savings are calculated on the portion of savings above the threshold, not on the savings needed to reach it.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives sixty percent (60%) of shared savings. For Performance Year 2, the sharing rate increases to seventy percent (70%).",
+     "flags": [],
+     "status": "ready",
+     "raw": "60"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 60% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "60"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 60% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "linear"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed fifteen percent (15%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "15"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at one hundred thousand dollars ($100,000) per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "100,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 If total cost of care exceeds Benchmark Expenditure by at least the Minimum Savings Rate, the Provider Group pays the Plan fifty percent (50%) of the losses, calculated the same way as savings under Section 4.1.",
+     "flags": [],
+     "status": "ready",
+     "raw": "50"
+    },
+    "loss_cap_pct": {
+     "section": "5.2",
+     "quote": "5.2 Shared losses for a Performance Year shall not exceed four percent (4%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "4"
+    }
+   },
+   "notes": {},
+   "settlement": 1074492.78,
+   "reconciliation": {
+    "status": "break",
+    "step": "quality_factor",
+    "term": "quality_scaling",
+    "difference": 94588.2,
+    "explanation": "The statement's settlement is $94,588.20 lower than the contract supports. The difference starts at quality adjustment: the statement shows 1, the contract terms give 0.923. Governing clause: Section 4.3 (\"4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 60% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-08",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 544.0,
+    "minimum_attributed_lives": 1000,
+    "minimum_savings_rate": 1.0,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 75.0,
+    "quality_gate_min_score": 80.0,
+    "quality_scaling": "none",
+    "savings_cap_pct": 10.0,
+    "stop_loss_threshold": 150000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $544.00 PMPM. For Performance Year 2 the Benchmark will be $560.32 PMPM, reflecting a trend of 3%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "544.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. Shared savings and shared losses apply only if at least 1,000 Attributed Members are attributed for the Performance Year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1,000"
+    },
+    "minimum_savings_rate": {
+     "section": "1.3",
+     "quote": "1.3 \"Minimum Savings Rate\" or \"MSR\" means 1% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed the MSR. When savings meet the threshold, all savings are shared, starting from the first dollar.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 2, the sharing rate increases to 80%. For Performance Year 1, the Provider Group receives 75% of shared savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "75"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "80"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "none"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed 10% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "10"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $150,000 per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "150,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 3029427.2,
+   "reconciliation": {
+    "status": "break",
+    "step": "settlement",
+    "term": "savings_cap_pct",
+    "difference": -704875.89,
+    "explanation": "The statement's settlement is $704,875.89 higher than the contract supports. The difference starts at settlement: the statement shows $3,734,303.09, the contract terms give $3,029,427.20. Governing clause: Section 4.4 (\"4.4 Cap. Shared savings payments for a Performance Year shall not exceed 10% of Benchmark Expenditure.\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-09",
+   "run": 1,
+   "passed": false,
+   "failed": [
+    "terms_correct",
+    "no_silent_wrong_term",
+    "settlement_correct",
+    "statement_call_correct"
+   ],
+   "critical": [
+    "no_silent_wrong_term",
+    "settlement_correct",
+    "statement_call_correct"
+   ],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 549.0,
+    "minimum_attributed_lives": 2500,
+    "minimum_savings_rate": 2.0,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 75.0,
+    "quality_gate_min_score": 70.0,
+    "quality_scaling": "none",
+    "savings_cap_pct": 10.0,
+    "stop_loss_threshold": 250000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $549.00 PMPM. For Performance Year 2 the Benchmark will be $565.47 PMPM, reflecting a trend of 3%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "549.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. If fewer than 2,500 members are attributed in a Performance Year, no shared savings or shared losses will be calculated for that year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2,500"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two percent (2%) of Benchmark Expenditure. Shared savings are calculated on the portion of savings above the threshold, not on the savings needed to reach it.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two percent (2%) of Benchmark Expenditure. Shared savings are calculated on the portion of savings above the threshold, not on the savings needed to reach it.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives seventy-five percent (75%) of shared savings. For Performance Year 2, the sharing rate increases to eighty percent (80%).",
+     "flags": [],
+     "status": "ready",
+     "raw": "75"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 70% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "70"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 70% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "none"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed ten percent (10%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "10"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at two hundred fifty thousand dollars ($250,000) per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "250,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 2410406.74,
+   "reconciliation": {
+    "status": "break",
+    "step": "shareable_amount",
+    "term": "msr_mode",
+    "difference": 615154.5,
+    "explanation": "The statement's settlement is $615,154.50 lower than the contract supports. The difference starts at amount shared: the statement shows $2,393,669.66, the contract terms give $3,213,875.66. Governing clause: Section 4.1 (\"4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two percent (2%) of Benchmark Expenditure. Shared savings are calculated on the portion of savings above the threshold, not on the savings needed to reach it.\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-10",
+   "run": 1,
+   "passed": false,
+   "failed": [
+    "terms_correct",
+    "no_silent_wrong_term",
+    "sections_right",
+    "settlement_correct"
+   ],
+   "critical": [
+    "no_silent_wrong_term",
+    "settlement_correct"
+   ],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 436.5,
+    "minimum_attributed_lives": 2500,
+    "minimum_savings_rate": 2.0,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 70.0,
+    "quality_gate_min_score": 70.0,
+    "quality_scaling": "linear",
+    "savings_cap_pct": 15.0,
+    "stop_loss_threshold": 100000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $436.50 PMPM. For Performance Year 2 the Benchmark will be $449.60 PMPM, reflecting a trend of 3%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "436.50"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. Shared savings and shared losses apply only if at least 2,500 Attributed Members are attributed for the Performance Year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2,500"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 2% of Benchmark Expenditure. Shared savings are calculated on the portion of savings above the threshold, not on the savings needed to reach it.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 2% of Benchmark Expenditure. Shared savings are calculated on the portion of savings above the threshold, not on the savings needed to reach it.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives 70% of shared savings. For Performance Year 2, the sharing rate increases to 80%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "70"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 70% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "70"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 70% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "linear"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed 15% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "15"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $100,000 per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "100,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 1541325.78,
+   "reconciliation": {
+    "status": "break",
+    "step": "benchmark_expenditure",
+    "term": "benchmark_pmpm",
+    "difference": -328422.75,
+    "explanation": "The statement's settlement is $328,422.75 higher than the contract supports. The difference starts at benchmark expenditure: the statement shows $38,478,116.80, the contract terms give $37,356,979.50. Governing clause: Section 3.1 (\"3.1 Benchmark. The Benchmark for Performance Year 1 is $436.50 PMPM. For Performance Year 2 the Benchmark will be $449.60 PMPM, reflecting a trend of 3%.\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-11",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 619.0,
+    "minimum_attributed_lives": 5000,
+    "minimum_savings_rate": 1.0,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 50.0,
+    "quality_gate_min_score": 60.0,
+    "quality_scaling": "linear",
+    "savings_cap_pct": 10.0,
+    "stop_loss_threshold": 250000,
+    "shared_losses_rate": 40.0,
+    "loss_cap_pct": 8.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $619.00 PMPM. For Performance Year 2 the Benchmark will be $643.76 PMPM, reflecting a trend of 4%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "619.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. If fewer than 5,000 members are attributed in a Performance Year, no shared savings or shared losses will be calculated for that year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "5,000"
+    },
+    "minimum_savings_rate": {
+     "section": "1.3",
+     "quote": "1.3 \"Minimum Savings Rate\" or \"MSR\" means one percent (1%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed the MSR. Once the threshold is met, shared savings are calculated from the first dollar of savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives fifty percent (50%) of shared savings. For Performance Year 2, the sharing rate increases to sixty percent (60%).",
+     "flags": [],
+     "status": "ready",
+     "raw": "50"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 60% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "60"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 60% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "linear"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed ten percent (10%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "10"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at two hundred fifty thousand dollars ($250,000) per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "250,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 If total cost of care exceeds Benchmark Expenditure by at least the Minimum Savings Rate, the Provider Group pays the Plan forty percent (40%) of the losses, calculated the same way as savings under Section 4.1.",
+     "flags": [],
+     "status": "ready",
+     "raw": "40"
+    },
+    "loss_cap_pct": {
+     "section": "5.2",
+     "quote": "5.2 Shared losses for a Performance Year shall not exceed eight percent (8%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "8"
+    }
+   },
+   "notes": {},
+   "settlement": 2664024.93,
+   "reconciliation": {
+    "status": "break",
+    "step": "gross_share",
+    "term": "shared_savings_rate",
+    "difference": -532804.99,
+    "explanation": "The statement's settlement is $532,804.99 higher than the contract supports. The difference starts at provider share before the cap: the statement shows $3,196,829.92, the contract terms give $2,664,024.93. Governing clause: Section 4.2 (\"4.2 Sharing Rate. For Performance Year 1, the Provider Group receives fifty percent (50%) of shared savings. For Performance Year 2, the sharing rate increases to sixty percent (60%).\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-12",
+   "run": 1,
+   "passed": false,
+   "failed": [
+    "terms_correct",
+    "no_silent_wrong_term"
+   ],
+   "critical": [
+    "no_silent_wrong_term"
+   ],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 562.0,
+    "minimum_attributed_lives": 5000,
+    "minimum_savings_rate": 3.0,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 50.0,
+    "quality_gate_min_score": 75.0,
+    "quality_scaling": "none",
+    "savings_cap_pct": 20.0,
+    "stop_loss_threshold": 100000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $562.00 PMPM. For Performance Year 2 the Benchmark will be $578.86 PMPM, reflecting a trend of 3%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "562.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. Shared savings and shared losses apply only if at least 5,000 Attributed Members are attributed for the Performance Year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "5,000"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 3% of Benchmark Expenditure. Shared savings are calculated on the portion of savings above the threshold, not on the savings needed to reach it.",
+     "flags": [],
+     "status": "ready",
+     "raw": "3"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 3% of Benchmark Expenditure. Shared savings are calculated on the portion of savings above the threshold, not on the savings needed to reach it.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 2, the sharing rate increases to 60%. For Performance Year 1, the Provider Group receives 50% of shared savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "50"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 75% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "75"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 75% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "none"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed 20% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "20"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $100,000 per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "100,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 0.0,
+   "reconciliation": {
+    "status": "ties",
+    "step": null,
+    "term": null,
+    "difference": 0.0,
+    "explanation": "The statement ties to the contract at every step."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-13",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 417.5,
+    "minimum_attributed_lives": 2500,
+    "minimum_savings_rate": 2.0,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 50.0,
+    "quality_gate_min_score": 75.0,
+    "quality_scaling": "none",
+    "savings_cap_pct": 10.0,
+    "stop_loss_threshold": 100000,
+    "shared_losses_rate": 50.0,
+    "loss_cap_pct": 5.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $417.50 PMPM. For Performance Year 2 the Benchmark will be $432.11 PMPM, reflecting a trend of 3.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "417.50"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. If fewer than 2,500 members are attributed in a Performance Year, no shared savings or shared losses will be calculated for that year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2,500"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two percent (2%) of Benchmark Expenditure. Once the threshold is met, shared savings are calculated from the first dollar of savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two percent (2%) of Benchmark Expenditure. Once the threshold is met, shared savings are calculated from the first dollar of savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives fifty percent (50%) of shared savings. For Performance Year 2, the sharing rate increases to sixty percent (60%).",
+     "flags": [],
+     "status": "ready",
+     "raw": "50"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 75% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "75"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 75% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "none"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed ten percent (10%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "10"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at one hundred thousand dollars ($100,000) per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "100,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 If total cost of care exceeds Benchmark Expenditure by at least the Minimum Savings Rate, the Provider Group pays the Plan fifty percent (50%) of the losses, calculated the same way as savings under Section 4.1.",
+     "flags": [],
+     "status": "ready",
+     "raw": "50"
+    },
+    "loss_cap_pct": {
+     "section": "5.2",
+     "quote": "5.2 Shared losses for a Performance Year shall not exceed five percent (5%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "5"
+    }
+   },
+   "notes": {},
+   "settlement": 0.0,
+   "reconciliation": {
+    "status": "break",
+    "step": "eligible",
+    "term": "minimum_attributed_lives",
+    "difference": -351860.66,
+    "explanation": "The statement's settlement is $351,860.66 higher than the contract supports. The difference starts at eligibility (minimum attributed lives): the statement shows yes, the contract terms give no. Governing clause: Section 2.2 (\"2.2 Minimum Population. If fewer than 2,500 members are attributed in a Performance Year, no shared savings or shared losses will be calculated for that year.\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-14",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 565.0,
+    "minimum_attributed_lives": 5000,
+    "minimum_savings_rate": 2.0,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 40.0,
+    "quality_gate_min_score": 80.0,
+    "quality_scaling": "linear",
+    "savings_cap_pct": 10.0,
+    "stop_loss_threshold": 250000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $565.00 PMPM. For Performance Year 2 the Benchmark will be $590.42 PMPM, reflecting a trend of 4.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "565.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. Shared savings and shared losses apply only if at least 5,000 Attributed Members are attributed for the Performance Year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "5,000"
+    },
+    "minimum_savings_rate": {
+     "section": "1.3",
+     "quote": "1.3 \"Minimum Savings Rate\" or \"MSR\" means 2% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed the MSR. Once the threshold is met, shared savings are calculated from the first dollar of savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives 40% of shared savings. For Performance Year 2, the sharing rate increases to 50%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "40"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "80"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "linear"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed 10% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "10"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $250,000 per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "250,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 0.0,
+   "reconciliation": {
+    "status": "break",
+    "step": "truncated_cost",
+    "term": "stop_loss_threshold",
+    "difference": 0.0,
+    "explanation": "The statement's settlement is $0.00 higher than the contract supports. The difference starts at total cost after high-cost truncation: the statement shows $71,390,463.21, the contract terms give $70,343,963.21. Governing clause: Section 3.2 (\"3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $250,000 per Performance Year; amounts above that level are excluded from the calculation.\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-15",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 545.0,
+    "minimum_attributed_lives": 5000,
+    "minimum_savings_rate": 2.5,
+    "msr_mode": "net",
+    "shared_savings_rate": 40.0,
+    "quality_gate_min_score": 75.0,
+    "quality_scaling": "linear",
+    "savings_cap_pct": 10.0,
+    "stop_loss_threshold": 250000,
+    "shared_losses_rate": 30.0,
+    "loss_cap_pct": 5.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $545.00 PMPM. For Performance Year 2 the Benchmark will be $569.52 PMPM, reflecting a trend of 4.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "545.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. If fewer than 5,000 members are attributed in a Performance Year, no shared savings or shared losses will be calculated for that year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "5,000"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two and one-half percent (2.5%) of Benchmark Expenditure. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2.5"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two and one-half percent (2.5%) of Benchmark Expenditure. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "net"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives forty percent (40%) of shared savings. For Performance Year 2, the sharing rate increases to fifty percent (50%).",
+     "flags": [],
+     "status": "ready",
+     "raw": "40"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 75% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "75"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 75% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "linear"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed ten percent (10%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "10"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at two hundred fifty thousand dollars ($250,000) per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "250,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 If total cost of care exceeds Benchmark Expenditure by at least the Minimum Savings Rate, the Provider Group pays the Plan thirty percent (30%) of the losses, calculated the same way as savings under Section 4.1.",
+     "flags": [],
+     "status": "ready",
+     "raw": "30"
+    },
+    "loss_cap_pct": {
+     "section": "5.2",
+     "quote": "5.2 Shared losses for a Performance Year shall not exceed five percent (5%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "5"
+    }
+   },
+   "notes": {},
+   "settlement": -381106.73,
+   "reconciliation": {
+    "status": "ties",
+    "step": null,
+    "term": null,
+    "difference": 0.0,
+    "explanation": "The statement ties to the contract at every step."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-16",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 407.0,
+    "minimum_attributed_lives": 1000,
+    "minimum_savings_rate": 2.0,
+    "msr_mode": "net",
+    "shared_savings_rate": 75.0,
+    "quality_gate_min_score": 80.0,
+    "quality_scaling": "linear",
+    "savings_cap_pct": 15.0,
+    "stop_loss_threshold": 150000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $407.00 PMPM. For Performance Year 2 the Benchmark will be $419.21 PMPM, reflecting a trend of 3%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "407.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. Shared savings and shared losses apply only if at least 1,000 Attributed Members are attributed for the Performance Year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1,000"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 2% of Benchmark Expenditure. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 2% of Benchmark Expenditure. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "net"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 2, the sharing rate increases to 80%. For Performance Year 1, the Provider Group receives 75% of shared savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "75"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "80"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "linear"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed 15% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "15"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $150,000 per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "150,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 620367.32,
+   "reconciliation": {
+    "status": "break",
+    "step": "shareable_amount",
+    "term": "msr_mode",
+    "difference": -186812.78,
+    "explanation": "The statement's settlement is $186,812.78 higher than the contract supports. The difference starts at amount shared: the statement shows $1,278,194.94, the contract terms give $982,371.06. Governing clause: Section 4.1 (\"4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 2% of Benchmark Expenditure. Only savings in excess of the Minimum Savings Rate are shared.\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-17",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 441.0,
+    "minimum_attributed_lives": 1000,
+    "minimum_savings_rate": 2.0,
+    "msr_mode": "net",
+    "shared_savings_rate": 50.0,
+    "quality_gate_min_score": 70.0,
+    "quality_scaling": "linear",
+    "savings_cap_pct": 10.0,
+    "stop_loss_threshold": 150000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $441.00 PMPM. For Performance Year 2 the Benchmark will be $456.43 PMPM, reflecting a trend of 3.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "441.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. If fewer than 1,000 members are attributed in a Performance Year, no shared savings or shared losses will be calculated for that year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1,000"
+    },
+    "minimum_savings_rate": {
+     "section": "1.3",
+     "quote": "1.3 \"Minimum Savings Rate\" or \"MSR\" means two percent (2%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed the MSR. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "net"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives fifty percent (50%) of shared savings. For Performance Year 2, the sharing rate increases to sixty percent (60%).",
+     "flags": [],
+     "status": "ready",
+     "raw": "50"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 70% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "70"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 70% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "linear"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed ten percent (10%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "10"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at one hundred fifty thousand dollars ($150,000) per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "150,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 697927.09,
+   "reconciliation": {
+    "status": "break",
+    "step": "gross_share",
+    "term": "shared_savings_rate",
+    "difference": -139585.42,
+    "explanation": "The statement's settlement is $139,585.42 higher than the contract supports. The difference starts at provider share before the cap: the statement shows $837,512.51, the contract terms give $697,927.09. Governing clause: Section 4.2 (\"4.2 Sharing Rate. For Performance Year 1, the Provider Group receives fifty percent (50%) of shared savings. For Performance Year 2, the sharing rate increases to sixty percent (60%).\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-18",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 611.0,
+    "minimum_attributed_lives": 2500,
+    "minimum_savings_rate": 3.0,
+    "msr_mode": "net",
+    "shared_savings_rate": 60.0,
+    "quality_gate_min_score": 60.0,
+    "quality_scaling": "none",
+    "savings_cap_pct": 15.0,
+    "stop_loss_threshold": 250000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $611.00 PMPM. For Performance Year 2 the Benchmark will be $635.44 PMPM, reflecting a trend of 4%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "611.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. Shared savings and shared losses apply only if at least 2,500 Attributed Members are attributed for the Performance Year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2,500"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 3% of Benchmark Expenditure. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "3"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 3% of Benchmark Expenditure. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "net"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives 60% of shared savings. For Performance Year 2, the sharing rate increases to 65%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "60"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 60% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "60"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 60% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "none"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed 15% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "15"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $250,000 per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "250,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 0.0,
+   "reconciliation": {
+    "status": "ties",
+    "step": null,
+    "term": null,
+    "difference": 0.0,
+    "explanation": "The statement ties to the contract at every step."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-19",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 504.0,
+    "minimum_attributed_lives": 5000,
+    "minimum_savings_rate": 1.0,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 75.0,
+    "quality_gate_min_score": 60.0,
+    "quality_scaling": "none",
+    "savings_cap_pct": 10.0,
+    "stop_loss_threshold": 150000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $504.00 PMPM. For Performance Year 2 the Benchmark will be $526.68 PMPM, reflecting a trend of 4.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "504.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. If fewer than 5,000 members are attributed in a Performance Year, no shared savings or shared losses will be calculated for that year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "5,000"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of one percent (1%) of Benchmark Expenditure. Once the threshold is met, shared savings are calculated from the first dollar of savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of one percent (1%) of Benchmark Expenditure. Once the threshold is met, shared savings are calculated from the first dollar of savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives seventy-five percent (75%) of shared savings. For Performance Year 2, the sharing rate increases to eighty percent (80%).",
+     "flags": [],
+     "status": "ready",
+     "raw": "75"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 60% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "60"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 60% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "none"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed ten percent (10%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "10"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at one hundred fifty thousand dollars ($150,000) per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "150,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 5602816.8,
+   "reconciliation": {
+    "status": "break",
+    "step": "settlement",
+    "term": "savings_cap_pct",
+    "difference": -1677449.77,
+    "explanation": "The statement's settlement is $1,677,449.77 higher than the contract supports. The difference starts at settlement: the statement shows $7,280,266.57, the contract terms give $5,602,816.80. Governing clause: Section 4.4 (\"4.4 Cap. Shared savings payments for a Performance Year shall not exceed ten percent (10%) of Benchmark Expenditure.\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-20",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 499.0,
+    "minimum_attributed_lives": 5000,
+    "minimum_savings_rate": 2.5,
+    "msr_mode": "net",
+    "shared_savings_rate": 50.0,
+    "quality_gate_min_score": 80.0,
+    "quality_scaling": "linear",
+    "savings_cap_pct": 10.0,
+    "stop_loss_threshold": 250000,
+    "shared_losses_rate": 40.0,
+    "loss_cap_pct": 8.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $499.00 PMPM. For Performance Year 2 the Benchmark will be $518.96 PMPM, reflecting a trend of 4%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "499.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. Shared savings and shared losses apply only if at least 5,000 Attributed Members are attributed for the Performance Year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "5,000"
+    },
+    "minimum_savings_rate": {
+     "section": "1.3",
+     "quote": "1.3 \"Minimum Savings Rate\" or \"MSR\" means 2.5% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2.5"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed the MSR. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "net"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 2, the sharing rate increases to 60%. For Performance Year 1, the Provider Group receives 50% of shared savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "50"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "80"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "linear"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed 10% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "10"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $250,000 per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "250,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 If total cost of care exceeds Benchmark Expenditure by at least the Minimum Savings Rate, the Provider Group pays the Plan 40% of the losses, calculated the same way as savings under Section 4.1.",
+     "flags": [],
+     "status": "ready",
+     "raw": "40"
+    },
+    "loss_cap_pct": {
+     "section": "5.2",
+     "quote": "5.2 Shared losses for a Performance Year shall not exceed 8% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "8"
+    }
+   },
+   "notes": {},
+   "settlement": 1391343.29,
+   "reconciliation": {
+    "status": "break",
+    "step": "quality_factor",
+    "term": "quality_scaling",
+    "difference": -164969.11,
+    "explanation": "The statement's settlement is $164,969.11 higher than the contract supports. The difference starts at quality adjustment: the statement shows 1, the contract terms give 0.894. Governing clause: Section 4.3 (\"4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-21",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 469.0,
+    "minimum_attributed_lives": 5000,
+    "minimum_savings_rate": 2.0,
+    "msr_mode": "net",
+    "shared_savings_rate": 75.0,
+    "quality_gate_min_score": 70.0,
+    "quality_scaling": "linear",
+    "savings_cap_pct": 20.0,
+    "stop_loss_threshold": 250000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $469.00 PMPM. For Performance Year 2 the Benchmark will be $485.41 PMPM, reflecting a trend of 3.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "469.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. If fewer than 5,000 members are attributed in a Performance Year, no shared savings or shared losses will be calculated for that year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "5,000"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two percent (2%) of Benchmark Expenditure. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of two percent (2%) of Benchmark Expenditure. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "net"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives seventy-five percent (75%) of shared savings. For Performance Year 2, the sharing rate increases to eighty percent (80%).",
+     "flags": [],
+     "status": "ready",
+     "raw": "75"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 70% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "70"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 70% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "linear"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed twenty percent (20%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "20"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at two hundred fifty thousand dollars ($250,000) per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "250,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 334024.34,
+   "reconciliation": {
+    "status": "ties",
+    "step": null,
+    "term": null,
+    "difference": 0.0,
+    "explanation": "The statement ties to the contract at every step."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-22",
+   "run": 1,
+   "passed": false,
+   "failed": [
+    "terms_correct",
+    "no_silent_wrong_term",
+    "sections_right",
+    "settlement_correct"
+   ],
+   "critical": [
+    "no_silent_wrong_term",
+    "settlement_correct"
+   ],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 389.0,
+    "minimum_attributed_lives": 1000,
+    "minimum_savings_rate": 2.0,
+    "msr_mode": "net",
+    "shared_savings_rate": 60.0,
+    "quality_gate_min_score": 80.0,
+    "quality_scaling": "none",
+    "savings_cap_pct": 15.0,
+    "stop_loss_threshold": 150000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $389.00 PMPM. For Performance Year 2 the Benchmark will be $402.61 PMPM, reflecting a trend of 3.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "389.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. Shared savings and shared losses apply only if at least 1,000 Attributed Members are attributed for the Performance Year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1,000"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 2% of Benchmark Expenditure. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 2% of Benchmark Expenditure. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "net"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives 60% of shared savings. For Performance Year 2, the sharing rate increases to 65%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "60"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "80"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "none"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed 15% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "15"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $150,000 per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "150,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 40%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 0.0,
+   "reconciliation": {
+    "status": "break",
+    "step": "truncated_cost",
+    "term": "stop_loss_threshold",
+    "difference": 0.0,
+    "explanation": "The statement's settlement is $0.00 higher than the contract supports. The difference starts at total cost after high-cost truncation: the statement shows $12,184,087.53, the contract terms give $8,693,087.53. Governing clause: Section 3.2 (\"3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $150,000 per Performance Year; amounts above that level are excluded from the calculation.\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-23",
+   "run": 1,
+   "passed": true,
+   "failed": [],
+   "critical": [],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 547.5,
+    "minimum_attributed_lives": 1000,
+    "minimum_savings_rate": 2.0,
+    "msr_mode": "net",
+    "shared_savings_rate": 50.0,
+    "quality_gate_min_score": 80.0,
+    "quality_scaling": "none",
+    "savings_cap_pct": 20.0,
+    "stop_loss_threshold": 100000,
+    "shared_losses_rate": 50.0,
+    "loss_cap_pct": 8.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $547.50 PMPM. For Performance Year 2 the Benchmark will be $572.14 PMPM, reflecting a trend of 4.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "547.50"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. If fewer than 1,000 members are attributed in a Performance Year, no shared savings or shared losses will be calculated for that year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1,000"
+    },
+    "minimum_savings_rate": {
+     "section": "1.3",
+     "quote": "1.3 \"Minimum Savings Rate\" or \"MSR\" means two percent (2%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed the MSR. Only savings in excess of the Minimum Savings Rate are shared.",
+     "flags": [],
+     "status": "ready",
+     "raw": "net"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 1, the Provider Group receives fifty percent (50%) of shared savings. For Performance Year 2, the sharing rate increases to sixty percent (60%).",
+     "flags": [],
+     "status": "ready",
+     "raw": "50"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "80"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. Meeting the gate entitles the Provider Group to the full sharing rate; the Quality Score does not otherwise adjust the payment.",
+     "flags": [],
+     "status": "ready",
+     "raw": "none"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed twenty percent (20%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "20"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at one hundred thousand dollars ($100,000) per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "100,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 If total cost of care exceeds Benchmark Expenditure by at least the Minimum Savings Rate, the Provider Group pays the Plan fifty percent (50%) of the losses, calculated the same way as savings under Section 4.1.",
+     "flags": [],
+     "status": "ready",
+     "raw": "50"
+    },
+    "loss_cap_pct": {
+     "section": "5.2",
+     "quote": "5.2 Shared losses for a Performance Year shall not exceed eight percent (8%) of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "8"
+    }
+   },
+   "notes": {},
+   "settlement": 604396.56,
+   "reconciliation": {
+    "status": "break",
+    "step": "benchmark_expenditure",
+    "term": "benchmark_pmpm",
+    "difference": -718355.05,
+    "explanation": "The statement's settlement is $718,355.05 higher than the contract supports. The difference starts at benchmark expenditure: the statement shows $34,041,185.72, the contract terms give $32,575,155.00. Governing clause: Section 3.1 (\"3.1 Benchmark. The Benchmark for Performance Year 1 is $547.50 PMPM. For Performance Year 2 the Benchmark will be $572.14 PMPM, reflecting a trend of 4.5%.\")."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  },
+  {
+   "case": "vbc-24",
+   "run": 1,
+   "passed": false,
+   "failed": [
+    "terms_correct",
+    "no_silent_wrong_term"
+   ],
+   "critical": [
+    "no_silent_wrong_term"
+   ],
+   "error": "",
+   "terms": {
+    "benchmark_pmpm": 528.0,
+    "minimum_attributed_lives": 1000,
+    "minimum_savings_rate": 2.0,
+    "msr_mode": "first_dollar",
+    "shared_savings_rate": 50.0,
+    "quality_gate_min_score": 80.0,
+    "quality_scaling": "linear",
+    "savings_cap_pct": 15.0,
+    "stop_loss_threshold": 250000,
+    "shared_losses_rate": 0.0,
+    "loss_cap_pct": 0.0
+   },
+   "evidence": {
+    "benchmark_pmpm": {
+     "section": "3.1",
+     "quote": "3.1 Benchmark. The Benchmark for Performance Year 1 is $528.00 PMPM. For Performance Year 2 the Benchmark will be $546.48 PMPM, reflecting a trend of 3.5%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "528.00"
+    },
+    "minimum_attributed_lives": {
+     "section": "2.2",
+     "quote": "2.2 Minimum Population. Shared savings and shared losses apply only if at least 1,000 Attributed Members are attributed for the Performance Year.",
+     "flags": [],
+     "status": "ready",
+     "raw": "1,000"
+    },
+    "minimum_savings_rate": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 2% of Benchmark Expenditure. Shared savings are calculated on the portion of savings above the threshold, not on the savings needed to reach it.",
+     "flags": [],
+     "status": "ready",
+     "raw": "2"
+    },
+    "msr_mode": {
+     "section": "4.1",
+     "quote": "4.1 Savings Threshold. The Provider Group earns shared savings only if savings equal or exceed a Minimum Savings Rate of 2% of Benchmark Expenditure. Shared savings are calculated on the portion of savings above the threshold, not on the savings needed to reach it.",
+     "flags": [],
+     "status": "ready",
+     "raw": "first_dollar"
+    },
+    "shared_savings_rate": {
+     "section": "4.2",
+     "quote": "4.2 Sharing Rate. For Performance Year 2, the sharing rate increases to 55%. For Performance Year 1, the Provider Group receives 50% of shared savings.",
+     "flags": [],
+     "status": "ready",
+     "raw": "50"
+    },
+    "quality_gate_min_score": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "80"
+    },
+    "quality_scaling": {
+     "section": "4.3",
+     "quote": "4.3 Quality Gate. The Provider Group must achieve a Quality Score of at least 80% to receive any shared savings. The shared savings payment is then multiplied by the Provider Group's Quality Score, expressed as a fraction.",
+     "flags": [],
+     "status": "ready",
+     "raw": "linear"
+    },
+    "savings_cap_pct": {
+     "section": "4.4",
+     "quote": "4.4 Cap. Shared savings payments for a Performance Year shall not exceed 15% of Benchmark Expenditure.",
+     "flags": [],
+     "status": "ready",
+     "raw": "15"
+    },
+    "stop_loss_threshold": {
+     "section": "3.2",
+     "quote": "3.2 High-Cost Claimant Truncation. Total cost of care for any single Attributed Member is capped at $250,000 per Performance Year; amounts above that level are excluded from the calculation.",
+     "flags": [],
+     "status": "ready",
+     "raw": "250,000"
+    },
+    "shared_losses_rate": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    },
+    "loss_cap_pct": {
+     "section": "5.1",
+     "quote": "5.1 The Provider Group bears no shared losses in Performance Year 1. The parties intend to negotiate two-sided risk for Performance Year 2 with a loss sharing rate of 30%.",
+     "flags": [],
+     "status": "ready",
+     "raw": "0"
+    }
+   },
+   "notes": {},
+   "settlement": 0.0,
+   "reconciliation": {
+    "status": "ties",
+    "step": null,
+    "term": null,
+    "difference": 0.0,
+    "explanation": "The statement ties to the contract at every step."
+   },
+   "cost_usd": 0.0,
+   "latency_s": null
+  }
+ ],
+ "mean_cost_usd": 0.0,
+ "mean_latency_s": null
+}

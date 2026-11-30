@@ -1,0 +1,24 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+      - name: Contracts on disk match the generator
+        run: |
+          python -m vbcs.cli synth
+          git diff --exit-code data/contracts
+      - name: Eval, both setups (Claude replays its recorded runs)
+        run: |
+          python -m vbcs.cli eval --setup rules
+          if ls recordings/claude/*.json >/dev/null 2>&1; then python -m vbcs.cli eval --setup claude --runs 3; fi
