@@ -184,7 +184,7 @@ def main():
 .key{{display:flex;gap:18px;font-size:13px;color:var(--ink-2);margin:8px 0 0}}.key i{{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}}
 .terms td{{vertical-align:top}}.q{{font-size:13px;color:var(--ink-2);max-width:320px}}
 .tag.chk{{background:var(--ink);color:var(--paper);border-color:var(--ink)}}
-.box{{border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;padding:18px 22px;margin:14px 0}}
+.box{{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 22px;margin:14px 0}}
 .box p{{margin:0 0 8px}}.box p:last-child{{margin:0}}
 pre.contract{{max-height:360px;overflow:auto;white-space:pre-wrap;font-size:12px}}
 .scroll{{overflow-x:auto}}
